@@ -1,0 +1,31 @@
+### 1. Získání všech her (v paměti by měly být 2 předvyplněné)
+GET http://localhost:8080/api/games
+
+### 2. Získání jedné hry podle ID
+GET http://localhost:8080/api/games/1
+
+### 3. GET hry, která neexistuje (test 404 chyby)
+GET http://localhost:8080/api/games/999
+
+### 4. Vytvoření nové hry přes POST
+POST http://localhost:8080/api/games
+Content-Type: application/json
+
+{
+  "title": "Cyberpunk 2077",
+  "genre": "RPG",
+  "platform": "PC/Console"
+}
+
+### 5. Smazání hry (Bonus)
+DELETE http://localhost:8080/api/games/2
+
+### 6. Filtrování podle žánru (Bonus)
+GET http://localhost:8080/api/games?genre=RPG
+
+### 7. Získání dat z externího API (TOP 5 populárních free-to-play her)
+GET http://localhost:8080/api/games/external
+
+### 8. Importování hry z externího API k nám do paměti (Kombinace)
+# Zkusí najít hru s ID 452 na FreeToGame API (což je "Call of Duty: Warzone") a uloží ji.
+POST http://localhost:8080/api/games/external?externalId=452
