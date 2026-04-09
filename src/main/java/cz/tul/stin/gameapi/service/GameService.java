@@ -16,9 +16,14 @@ public class GameService {
 
     private final List<Game> games = new ArrayList<>();
     private final AtomicLong idGenerator = new AtomicLong(1);
-    private final RestTemplate restTemplate = new RestTemplate();
+    private final RestTemplate restTemplate;
 
     public GameService() {
+        this(new RestTemplate());
+    }
+
+    public GameService(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
         games.add(new Game(idGenerator.getAndIncrement(), "The Witcher 3", "RPG", "PC"));
         games.add(new Game(idGenerator.getAndIncrement(), "Doom Eternal", "Shooter", "PC/Console"));
     }
